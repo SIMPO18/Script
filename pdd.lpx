@@ -1,0 +1,28 @@
+#!name=拼多多打卡
+#!desc=拼多多百亿补贴会员每日打卡 · 自动捕获登录凭证CK
+#!openUrl = 
+#!tag=拼多多,打卡,签到
+#!icon = 
+#!date = 2026-12-19
+
+[Mitm]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+
+[Rule]
+DOMAIN,m.pinduoduo.net,PROXY
+DOMAIN,api.pinduoduo.com,PROXY
+DOMAIN,mobile.yangkeduo.com,PROXY
+
+[Script]
+# 每日定时自动打卡
+cron {cron} script-path=pdddk.js, timeout=300, enable={sw}, tag=拼多多打卡
+
+# 自动捕获登录凭证CK（请求阶段触发）
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=pdddk.js, requires-body=false, timeout=60, enable={sw2}, tag=拼多多获取CK
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=pdddk.js, requires-body=false, timeout=60, enable={sw2}, tag=拼多多获取CK
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=pdddk.js, requires-body=false, timeout=60, enable={sw2}, tag=拼多多获取CK
+
+[Argument]
+sw=switch,true,tag=拼多多自动打卡,
+sw2=switch,false,tag=拼多多自动获取CK,
+cron=input,"18 8 * * *",tag=打卡时间
